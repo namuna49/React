@@ -1,144 +1,88 @@
-import React, { useState } from "react";
+import React from "react";
+import { FaBookOpen, FaGlobeAmericas, FaCode, FaUsers, FaLeaf, FaLightbulb } from "react-icons/fa";
 
 const About = () => {
-  const [showDetails, setShowDetails] = useState(true);
-
   return (
-    <div className="min-h-screen bg-black text-white px-6 py-16 flex flex-col items-center relative overflow-hidden">
-      <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold bg-gradient-to-r from-fuchsia-500 to-orange-400 bg-clip-text text-transparent">
-          About Me
-        </h1>
-        <div className="flex justify-center gap-6 mt-6">
-          <button
-            onClick={() => setShowDetails(true)}
-            className={`px-6 py-2 rounded-full font-semibold transition-all transform duration-300 ${
-              showDetails ? "bg-white text-black" : "border border-white text-white"
-            }`}
+    <div className="w-full min-h-screen bg-gradient-to-br from-gray-950 via-black to-gray-900 text-white py-24 px-6 flex flex-col items-center">
+
+      {/* ====== My Story Section ====== */}
+      <div className="w-full max-w-6xl grid md:grid-cols-2 gap-12 items-center mb-32">
+
+        {/* Left Text */}
+        <div className="flex flex-col space-y-6 md:order-2">
+          {/* Advanced Header */}
+          <h1 className="text-6xl md:text-7xl font-extrabold text-center md:text-left leading-tight
+                         bg-gradient-to-r from-pink-400 via-fuchsia-500 to-orange-400
+                         bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(255,192,203,0.6)]
+                         animate-gradient-x hover:animate-gradient-x-slow transition-all duration-500">
+            Namuna Acharya
+          </h1>
+
+          <p className="mt-6 text-lg text-gray-300 leading-relaxed">
+            I am a self-driven and compassionate individual, always seeking growth through curiosity, creativity, and balance. I value deep connections, empathy, and helping others flourish in their journeys.
+          </p>
+          <p className="text-lg text-gray-300 leading-relaxed">
+            Life, for me, is both a canvas and a conversation. Through thoughtful design, meaningful storytelling, and purposeful action, I strive to create experiences that leave a lasting impact built on authenticity and heart.
+          </p>
+
+          <a
+            href="#passions"
+            className="inline-block mt-6 px-6 py-3 rounded-full text-lg font-semibold 
+                       bg-gradient-to-r from-fuchsia-500 via-pink-500 to-orange-500
+                       shadow-lg hover:shadow-fuchsia-500/50 transform hover:scale-105 transition-all duration-300"
           >
-            My Story
-          </button>
-          <button
-            onClick={() => setShowDetails(false)}
-            className={`px-6 py-2 rounded-full font-semibold transition-all transform duration-300 ${
-              !showDetails ? "bg-white text-black" : "border border-white text-white"
-            }`}
-          >
-            My Passions
-          </button>
+            Discover My Passions
+          </a>
+        </div>
+
+        {/* Right Circular Image */}
+        <div className="flex justify-center md:order-1">
+          <div className="relative rounded-full w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
+            <div className="absolute inset-0 bg-gradient-to-tr from-pink-500 via-fuchsia-500 to-orange-500 rounded-full blur-3xl opacity-40 animate-pulse"></div>
+            <img
+              src="/images/namuna.jpg"
+              alt="Namuna Acharya"
+              className="relative rounded-full w-64 h-64 md:w-72 md:h-72 object-cover border-4 border-white/20 shadow-2xl transform hover:scale-105 transition-all duration-500"
+            />
+          </div>
         </div>
       </div>
 
-      {showDetails ? (
-        <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative">
-          {/* Decorative squares behind image */}
-          <div className="relative w-full h-[450px]">
-            <div className="absolute -top-12 -left-12 w-16 h-16 bg-fuchsia-500 rounded-lg opacity-80 z-0"></div>
-            <div className="absolute -bottom-12 left-14 w-10 h-10 bg-orange-400 rounded-md opacity-85 z-0"></div>
-            <div className="absolute -right-6 top-14 w-6 h-6 bg-teal-400 rounded-sm opacity-95 z-0"></div>
+      {/* ====== Passions Section ====== */}
+      <div id="passions" className="w-full max-w-7xl">
+        {/* Fixed Header */}
+       <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-14
+               bg-gradient-to-r from-teal-300 via-cyan-300 to-blue-400
+               bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(0,255,255,0.7)]">
+  My Passions
+</h2>
 
-            {/* Curvy arrow */}
-            <svg
-              className="absolute top-12 right-[-40px] w-28 h-28 z-0"
-              viewBox="0 0 100 100"
-              fill="none"
-            >
-              <path
-                d="M10,90 Q50,-10 90,90"
-                stroke="white"
-                strokeWidth="3"
-                fill="transparent"
-                markerEnd="url(#arrowhead)"
-              />
-              <defs>
-                <marker
-                  id="arrowhead"
-                  markerWidth="10"
-                  markerHeight="7"
-                  refX="0"
-                  refY="3.5"
-                  orient="auto"
-                >
-                  <polygon points="0 0, 10 3.5, 0 7" fill="white" />
-                </marker>
-              </defs>
-            </svg>
 
-            <img
-              src="/images/dikshyaa.jpeg"
-              alt="Dikshya Khanal"
-              className="relative z-10 w-full h-full object-cover rounded-[2rem] border-[3px] border-white/30 shadow-2xl"
-            />
-          </div>
-
-          <div className="text-left">
-            <h2 className="text-3xl font-semibold text-fuchsia-400 mb-4">
-              Dikshya Khanal
-            </h2>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              I'm a passionate and self-reflective individual, always seeking
-              growth through empathy and emotional balance. I value deep
-              connections and take pride in helping those I care about flourish
-              in their own journeys.
-            </p>
-            <p className="text-lg text-gray-300 mt-4 leading-relaxed">
-              With curiosity and patience, I explore life creatively — both in
-              design and in conversation. Whether it’s supporting friends or
-              building something meaningful, I lead with heart.
-            </p>
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          {[
+            { icon: <FaCode className="text-4xl" />, title: "Creative Coding", desc: "Building digital experiences where design meets logic excites me the most." },
+            { icon: <FaBookOpen className="text-4xl" />, title: "Reading & Ideas", desc: "Books and ideas inspire me to imagine beyond boundaries and spark curiosity." },
+            { icon: <FaGlobeAmericas className="text-4xl" />, title: "Travel & Culture", desc: "Exploring new places and cultures broadens my perspective on life." },
+            { icon: <FaUsers className="text-4xl" />, title: "Empowering Others", desc: "Helping others grow and flourish gives me purpose and fulfillment." },
+            { icon: <FaLeaf className="text-4xl" />, title: "Sustainability", desc: "Caring for nature and promoting eco-friendly living is close to my heart." },
+            { icon: <FaLightbulb className="text-4xl" />, title: "Personal Growth", desc: "I believe in continuous learning and becoming a better version of myself every day." }
+          ].map((passion, index) => (
+            <div key={index} className="relative group bg-gradient-to-br from-gray-800 via-gray-900 to-black
+                                        p-8 rounded-3xl border border-white/10 shadow-xl
+                                        hover:shadow-cyan-500/30 transform hover:scale-105 transition-all duration-500">
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-fuchsia-600/20 via-purple-500/20 to-cyan-400/20
+                              opacity-0 group-hover:opacity-100 transition-all duration-500 blur-xl"></div>
+              <div className="relative z-10 flex flex-col items-center text-center">
+                <div className="w-20 h-20 flex items-center justify-center rounded-2xl bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white shadow-lg mb-6">
+                  {passion.icon}
+                </div>
+                <h3 className="text-2xl font-semibold mb-3">{passion.title}</h3>
+                <p className="text-gray-300">{passion.desc}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      ) : (
-        <div className="max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 mt-8">
-          {/* Creative Coding */}
-          <div className="bg-gradient-to-br from-indigo-500 via-purple-600 to-blue-500 p-8 rounded-2xl text-center border border-white/30 hover:scale-105 transition-all transform duration-300 shadow-xl">
-            <img
-              src="https://www.shutterstock.com/image-photo/igniting-innovation-harnessing-power-coding-600nw-2425426569.jpg"
-              alt="Creative Coding"
-              className="w-full h-48 object-cover rounded-lg mb-4"
-            />
-            <h3 className="text-xl font-semibold text-white mb-2">
-              Creative Coding
-            </h3>
-            <p className="text-gray-200 mt-2">
-              Building web experiences fuels my curiosity. Always learning,
-              always evolving.
-            </p>
-          </div>
-
-          {/* Books & Ideas */}
-          <div className="bg-gradient-to-br from-pink-500 via-purple-400 to-red-500 p-8 rounded-2xl text-center border border-white/30 hover:scale-105 transition-all transform duration-300 shadow-xl">
-            <img
-              src="https://burst.shopifycdn.com/photos/person-holds-a-book-over-a-stack-and-turns-the-page.jpg"
-              alt="Reading"
-              className="w-full h-48 object-cover rounded-lg mb-4"
-            />
-            <h3 className="text-xl font-semibold text-white mb-2">
-              Exploring Ideas
-            </h3>
-            <p className="text-gray-200 mt-2">
-              Books are my soul food. I get lost in stories, growth, and the
-              beauty of words.
-            </p>
-          </div>
-
-          {/* Travel */}
-          <div className="bg-gradient-to-br from-pink-500 via-purple-400 to-red-500 p-8 rounded-2xl text-center border border-white/30 hover:scale-105 transition-all transform duration-300 shadow-xl">
-            <img
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxTVW7qIPLFJ_alveDA1xU-P0mGXH0CF98Fw&s"
-              alt="Traveling"
-              className="w-full h-48 object-cover rounded-lg mb-4"
-            />
-            <h3 className="text-xl font-semibold text-white mb-2">
-              Wandering the World
-            </h3>
-            <p className="text-gray-200 mt-2">
-              Each trip rewrites me. New places, people, and perspectives — I
-              crave that growth.
-            </p>
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 };

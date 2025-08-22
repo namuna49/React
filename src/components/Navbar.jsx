@@ -24,7 +24,7 @@ const Navbar = () => {
       {/* Logo */}
       <Link to="/" className="cursor-pointer">
         <img
-          src="/images/dikshya.png"
+          src="/images/logo.png"
           alt="Logo"
           className="w-[10vw] h-[10vh] object-contain hover:opacity-70 duration-300 transition"
         />

@@ -1,124 +1,72 @@
-import React, { useRef, useState } from "react";
-import { FaEnvelope, FaPhone } from "react-icons/fa";
-import { toast } from "react-toastify";
+import React from "react";
+import { motion } from "framer-motion";
+import { FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
 
-const URL = "https://api.durlavparajuli.com.np/api/form/contact";
-const Contact = () => {
-  const [formData, SetFormData] = useState({});
-
-  const handlePost = async (formData) => {
-    try {
-      const response = await fetch(URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-      if (response.ok) {
-        const data = await response.json();
-        console.log(data);
-        toast.success(data.msg);
-        // alert(data.msg);
-        SetFormData({
-          name: "",
-          email: "",
-          message: "",
-        });
-      }
-    } catch (error) {
-      toast.error("Error occured");
-      console.log(error);
-    }
-  };
-  const handleInput = (e) => {
-    let name = e.target.name;
-    let value = e.target.value;
-    SetFormData({ ...formData, [name]: value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    console.log(formData);
-    handlePost(formData);
-
-    //  const UserNameRef = useRef(null);
-    //   const EmailRef = useRef(null);
-    //   const MessageRef = useRef(null);
-
-    // const handleSubmit = (e) => {
-    //   e.preventDefault();
-    //   SetFormData({
-    //     name: UserNameRef.current.value,
-    //        email: EmailRef.current.value,
-    //        message: MessageRef.current.value,
-    //   })
-
-    // const formData = {
-
-    //   name: UserNameRef.current.value,
-    //   email: EmailRef.current.value,
-    //   message: MessageRef.current.value,
-    // };
-    // console.log(formData);};
-  };
+export default function Contact() {
   return (
-    <div className="flex flex-col items-center min-h-screen bg-gradient-to-r from-gray-50 to-gray-300 p-10">
-      <div className="bg-white p-10 rounded-3xl shadow-2xl w-full max-w-2xl text-center border-t-4 border-fuchsia-500">
-        <h2 className="text-5xl font-extrabold mb-6 text-fuchsia-600">
-          Get in Touch
-        </h2>
-        <p className="text-lg text-gray-700">Connect with me</p>
+    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-black to-gray-900 text-white flex flex-col items-center justify-center py-20 px-6">
+      
+      <motion.h2
+        className="text-4xl md:text-5xl font-extrabold text-center mb-16 bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent"
+        initial={{ opacity: 0, y: -30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        Get In Touch
+      </motion.h2>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <div className="w-full max-w-4xl grid md:grid-cols-2 gap-12">
+        {/* Contact Info */}
+        <motion.div
+          className="flex flex-col justify-center space-y-8"
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <div className="flex items-center gap-4">
+            <FaEnvelope className="text-2xl text-teal-400" />
+            <span className="text-gray-300">namuna@example.com</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <FaPhone className="text-2xl text-orange-400" />
+            <span className="text-gray-300">+977 98XXXXXXXX</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <FaMapMarkerAlt className="text-2xl text-pink-400" />
+            <span className="text-gray-300">Kathmandu, Nepal</span>
+          </div>
+        </motion.div>
+
+        {/* Contact Form */}
+        <motion.form
+          className="flex flex-col gap-6 bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 shadow-lg"
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+        >
           <input
             type="text"
-            // ref={UserNameRef}
-            name="name"
-            onChange={handleInput}
-            value={formData.name}
-            placeholder="UserName"
-            className="w-full p-4 border border-gray-300 rounded-lg focus:ring focus:ring-indigo-300 shadow-sm"
+            placeholder="Your Name"
+            className="px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:outline-none focus:ring-2 focus:ring-teal-400 transition"
           />
           <input
             type="email"
-            name="email"
-            onChange={handleInput}
-            // ref={EmailRef}
-            value={formData.email}
-            placeholder="Email"
-            className="w-full p-4 border border-gray-300 rounded-lg focus:ring focus:ring-indigo-300 shadow-sm"
+            placeholder="Your Email"
+            className="px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:outline-none focus:ring-2 focus:ring-teal-400 transition"
           />
-
           <textarea
-            placeholder="Message"
-            name="message"
-            onChange={handleInput}
-            value={formData.message}
-            // ref={MessageRef}
+            placeholder="Your Message"
             rows="5"
-            className="w-full p-4 border border-gray-300 rounded-lg focus:ring focus:ring-indigo-300 shadow-sm"
+            className="px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:outline-none focus:ring-2 focus:ring-teal-400 transition"
           ></textarea>
           <button
             type="submit"
-            className="w-full bg-fuchsia-600 text-white p-4 rounded-lg hover:bg-fuchsia-700 transition duration-300 shadow-md"
+            className="px-6 py-3 bg-gradient-to-r from-fuchsia-500 via-pink-500 to-orange-500 rounded-full text-white font-semibold hover:scale-105 transform transition-all duration-300 shadow-lg"
           >
             Send Message
           </button>
-        </form>
-
-        <div className="mt-6 text-lg text-gray-700">
-          <p>You can also reach me at:</p>
-          <p className="flex items-center justify-center text-gray-900 font-semibold">
-            <FaEnvelope className="mr-2 text-fuchsia-600" />
-            dikshya@example.com
-          </p>
-          <p className="flex items-center justify-center text-gray-900 font-semibold">
-            <FaPhone className="mr-2 text-fuchsia-600" /> +977-985556130
-          </p>
-        </div>
+        </motion.form>
       </div>
     </div>
   );
-};
-export default Contact;
+}
